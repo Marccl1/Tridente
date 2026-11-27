@@ -1,12 +1,13 @@
 {
   "_info": "Ajustes de TRIDENTE. Edítalos en GitHub (lápiz ✏️ → Commit changes). Horas en Europe/Madrid.",
+  "data_source": "espn",
   "paused": false,
   "generation_hour": 10,
   "adaptive_schedule": true,
   "lead_hours": 3,
   "min_picks": 2,
   "max_picks": 3,
-  "max_fixtures": 5,
+  "max_fixtures": 8,
   "history_matches": 10,
   "enabled_markets": [
     "shots",
@@ -14,7 +15,6 @@
     "saves",
     "fouls_committed",
     "fouls_drawn",
-    "tackles",
     "cards"
   ],
   "llm_provider": "template",

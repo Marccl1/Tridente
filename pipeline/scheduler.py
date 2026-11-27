@@ -10,7 +10,6 @@ from datetime import datetime, timedelta
 
 from . import competitions, config, log, notify, steps
 from .db import LocalDB, get_db, get_settings
-from .sources import LiveSource
 
 
 def _dt(iso: str) -> datetime:
@@ -19,8 +18,8 @@ def _dt(iso: str) -> datetime:
 
 def first_relevant_kickoff(day: str, settings: dict) -> datetime | None:
     try:
-        fxs = LiveSource().day_fixtures(day, competitions.leagues_for(datetime.fromisoformat(day).date(),
-                                                                       settings.get("extra_league_ids")))
+        fxs = steps.source_for(day).day_fixtures(day, competitions.leagues_for(datetime.fromisoformat(day).date(),
+                                                                                settings.get("extra_league_ids")))
     except Exception as e:
         log.event("scheduler", f"No se pudo consultar el calendario: {e}", "warn")
         return None

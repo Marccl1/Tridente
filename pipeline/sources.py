@@ -1,4 +1,4 @@
-"""Fuentes de datos para el motor: API-Football (real) y Demo (ficticia, sin red)."""
+"""Fuentes de datos para el motor: ESPN (gratis), API-Football y Demo (ficticia, sin red)."""
 from __future__ import annotations
 
 import random
@@ -58,6 +58,61 @@ class LiveSource:
             out[t["team"]["id"]] = {"start": start, "numbers": nums,
                                     "colors": {"primary": f"#{col['primary']}" if col.get("primary") else None}}
         return out
+
+
+class ESPNSource:
+    """Datos gratuitos de ESPN (sin cuenta). Sin entradas ni lesiones."""
+    name = "ESPN (datos públicos)"
+
+    def __init__(self, max_fixtures: int = 0, history: int = 10):
+        from .providers import espn
+        self.espn, self.max_fixtures, self.history = espn, max_fixtures, history
+        self._events: dict[int, dict] = {}
+        self._pool: list[dict] | None = None
+
+    def day_fixtures(self, day: str, league_ids: set[int]) -> list[dict]:
+        d = datetime.fromisoformat(day).date()
+        slugs = [s for s, (lid, _) in self.espn.LEAGUES.items() if lid in league_ids]
+        out = []
+        for ev in self.espn.day_events(d, slugs):
+            if ev["state"] != "pre":
+                continue
+            self._events[ev["id"]] = ev
+            h, a = ev["home"], ev["away"]
+            out.append({"fixture_id": ev["id"], "league_id": ev["league_id"], "competition": ev["league"],
+                        "kickoff": ev["date"], "referee": None, "home_id": h["id"], "away_id": a["id"],
+                        "home": h["name"], "away": a["name"], "home_code": h.get("code"), "away_code": a.get("code"),
+                        "home_color": h.get("color"), "away_color": a.get("color"),
+                        "label": f"{h['name']} - {a['name']}"})
+        out.sort(key=lambda f: f["kickoff"])
+        if self.max_fixtures:
+            keep = sorted(out, key=lambda f: -competitions.weight(f["league_id"]))[: self.max_fixtures]
+            out = [f for f in out if f in keep]
+        return out
+
+    def team_history(self, team_id: int) -> list[dict]:
+        if self._pool is None:
+            self._pool = self.espn.recent_events()
+        evs = self.espn.team_last_events(team_id, self.history, self._pool)
+        out = []
+        for ev in evs:
+            sm = self.espn.summary(ev)
+            if sm["players"]:
+                out.append(sm)
+        return out
+
+    def injuries(self, fixture_id: int) -> dict[int, str]:
+        return {}
+
+    def lineups(self, fixture_id: int) -> dict[int, dict]:
+        ev = self._events.get(fixture_id)
+        if not ev:
+            return {}
+        lu = self.espn.lineup(ev)
+        for tid, side in ((ev["home"]["id"], "home"), (ev["away"]["id"], "away")):
+            if tid in lu:
+                lu[tid]["colors"] = {"primary": ev[side].get("color")}
+        return lu
 
 
 # ---------------------------------------------------------------------------

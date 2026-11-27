@@ -291,7 +291,9 @@ def _evaluate_market(fx, ph: PlayerHist, mk: Market, apps, is_home, team_name, o
 
     last10 = [a for a in apps if a.minutes >= 45][:10]
     pos_avg = mk.prior_per90.get(ph.pos, prior)
-    colors = (lu or {}).get("colors") or {}
+    colors = dict((lu or {}).get("colors") or {})
+    if not colors.get("primary"):
+        colors["primary"] = fx.get(f"{'home' if is_home else 'away'}_color")
     number = ((lu or {}).get("numbers") or {}).get(ph.id) or ph.number
 
     selection = mk.describe(line)

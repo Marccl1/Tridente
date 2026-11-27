@@ -16,7 +16,7 @@ from .model import stats
 from .model.engine import analyze_day
 from .model.markets import MARKETS
 from .providers import api_football, odds as odds_mod
-from .sources import DemoSource, LiveSource
+from .sources import DemoSource, ESPNSource, LiveSource
 
 VIDEO_DIR = config.ROOT / "video"
 DONE = {"ready", "approved", "published", "skipped"}
@@ -66,6 +66,8 @@ def source_for(day: str):
     if config.DEMO_MODE:
         return DemoSource(day)
     st = get_settings()
+    if st.get("data_source", "espn") == "espn":
+        return ESPNSource(int(st.get("max_fixtures") or 0), int(st.get("history_matches") or 10))
     return LiveSource(int(st.get("max_fixtures") or 0), int(st.get("history_matches") or 20))
 
 
@@ -79,9 +81,10 @@ def step_analyze(run: dict) -> dict:
     settings = get_settings()
     save(run, status="analyzing", stage_detail="Descargando partidos y estadísticas", error=None)
     src = source_for(run["run_date"])
-    loader = None if config.DEMO_MODE else odds_mod.build_book
+    espn = settings.get("data_source", "espn") == "espn"
+    loader = None if config.DEMO_MODE or (espn and not config.THESTATSAPI_KEY) else odds_mod.build_book
     analysis = analyze_day(src, run["run_date"], settings, odds_loader=loader, log=log.event)
-    if not config.DEMO_MODE:
+    if not config.DEMO_MODE and not espn:
         api_football.flush_usage()
     picks = analysis.pop("picks")
     first_ko = min((f["kickoff"] for f in analysis["fixtures"]), default=None)
@@ -313,6 +316,9 @@ def _notify_ready(run: dict, picks: list[dict]) -> None:
 def step_verify_lineups(run: dict, final: bool = False) -> dict:
     picks = _j(run["picks"]) or []
     src = source_for(run["run_date"])
+    if isinstance(src, ESPNSource):
+        from . import competitions as comps
+        src.day_fixtures(str(run["run_date"]), set(comps.COMPETITIONS))
     changed, problems, pending = False, [], []
     for p in picks:
         if not p.get("conditional"):
