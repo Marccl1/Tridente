@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#07090F" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>TRIDENTE · Panel</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><img src="icon.svg" alt="" width="28" height="28" /> <b>TRIDENTE</b></div>
+    <div id="auto-chip" class="chip">…</div>
+  </header>
+
+  <main id="app">
+    <section id="login" class="view hidden">
+      <h1>Accede al panel</h1>
+      <p class="muted">Te enviaremos un enlace mágico a tu email de administrador.</p>
+      <input id="login-email" type="email" placeholder="tu@email.com" autocomplete="email" />
+      <button id="login-btn" class="primary">Enviar enlace</button>
+      <p id="login-msg" class="muted"></p>
+    </section>
+
+    <section id="view-today" class="view hidden"></section>
+    <section id="view-analysis" class="view hidden"></section>
+    <section id="view-history" class="view hidden"></section>
+    <section id="view-settings" class="view hidden"></section>
+  </main>
+
+  <nav class="tabs hidden" id="tabs">
+    <button data-view="today" class="active">Hoy</button>
+    <button data-view="analysis">Análisis</button>
+    <button data-view="history">Historial</button>
+    <button data-view="settings">Ajustes</button>
+  </nav>
+
+  <div id="sheet" class="sheet hidden"><div class="sheet-body"></div></div>
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="config.js"></script>
+  <script type="module" src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  </script>
+</body>
+</html>

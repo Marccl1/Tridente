@@ -1,0 +1,1151 @@
+{
+ "fps": 30,
+ "durationInFrames": 1603,
+ "seed": 3997702040,
+ "accent": "#FFB23D",
+ "pattern": "dots",
+ "brand": {
+  "name": "TRIDENTE",
+  "handle": "@tridente.datos"
+ },
+ "demo": true,
+ "dateLabel": "SÁBADO 28 NOV",
+ "competitions": [
+  "Champions League",
+  "LaLiga",
+  "Premier League"
+ ],
+ "summary": {
+  "fixtures": 3,
+  "players": 102,
+  "lines": 514
+ },
+ "hook": "Hay tres jugadores que llegan hoy con unos números difíciles de ignorar.",
+ "segments": [
+  {
+   "type": "hook",
+   "index": null,
+   "start": 0.0,
+   "end": 3.878
+  },
+  {
+   "type": "intro",
+   "index": null,
+   "start": 3.878,
+   "end": 8.426
+  },
+  {
+   "type": "pick",
+   "index": 0,
+   "start": 8.426,
+   "end": 20.544
+  },
+  {
+   "type": "pick",
+   "index": 1,
+   "start": 20.544,
+   "end": 32.428
+  },
+  {
+   "type": "pick",
+   "index": 2,
+   "start": 32.428,
+   "end": 45.868
+  },
+  {
+   "type": "outro",
+   "index": null,
+   "start": 45.868,
+   "end": 53.444
+  }
+ ],
+ "words": [
+  {
+   "t": "Hay",
+   "seg": "hook",
+   "s": 0.25,
+   "e": 0.444
+  },
+  {
+   "t": "tres",
+   "seg": "hook",
+   "s": 0.484,
+   "e": 0.706
+  },
+  {
+   "t": "jugadores",
+   "seg": "hook",
+   "s": 0.746,
+   "e": 1.108
+  },
+  {
+   "t": "que",
+   "seg": "hook",
+   "s": 1.148,
+   "e": 1.342
+  },
+  {
+   "t": "llegan",
+   "seg": "hook",
+   "s": 1.382,
+   "e": 1.66
+  },
+  {
+   "t": "hoy",
+   "seg": "hook",
+   "s": 1.7,
+   "e": 1.894
+  },
+  {
+   "t": "con",
+   "seg": "hook",
+   "s": 1.934,
+   "e": 2.128
+  },
+  {
+   "t": "unos",
+   "seg": "hook",
+   "s": 2.168,
+   "e": 2.39
+  },
+  {
+   "t": "números",
+   "seg": "hook",
+   "s": 2.43,
+   "e": 2.736
+  },
+  {
+   "t": "difíciles",
+   "seg": "hook",
+   "s": 2.776,
+   "e": 3.138
+  },
+  {
+   "t": "de",
+   "seg": "hook",
+   "s": 3.178,
+   "e": 3.344
+  },
+  {
+   "t": "ignorar.",
+   "seg": "hook",
+   "s": 3.384,
+   "e": 3.718
+  },
+  {
+   "t": "Champions",
+   "seg": "intro",
+   "s": 4.038,
+   "e": 4.4
+  },
+  {
+   "t": "League,",
+   "seg": "intro",
+   "s": 4.44,
+   "e": 4.746
+  },
+  {
+   "t": "LaLiga",
+   "seg": "intro",
+   "s": 4.906,
+   "e": 5.184
+  },
+  {
+   "t": "y",
+   "seg": "intro",
+   "s": 5.224,
+   "e": 5.362
+  },
+  {
+   "t": "Premier",
+   "seg": "intro",
+   "s": 5.402,
+   "e": 5.708
+  },
+  {
+   "t": "League,",
+   "seg": "intro",
+   "s": 5.748,
+   "e": 6.054
+  },
+  {
+   "t": "con",
+   "seg": "intro",
+   "s": 6.214,
+   "e": 6.408
+  },
+  {
+   "t": "un",
+   "seg": "intro",
+   "s": 6.448,
+   "e": 6.614
+  },
+  {
+   "t": "criterio:",
+   "seg": "intro",
+   "s": 6.654,
+   "e": 7.016
+  },
+  {
+   "t": "datos,",
+   "seg": "intro",
+   "s": 7.176,
+   "e": 7.454
+  },
+  {
+   "t": "no",
+   "seg": "intro",
+   "s": 7.614,
+   "e": 7.78
+  },
+  {
+   "t": "corazonadas.",
+   "seg": "intro",
+   "s": 7.82,
+   "e": 8.266
+  },
+  {
+   "t": "Primera:",
+   "seg": "pick1",
+   "s": 8.586,
+   "e": 8.92
+  },
+  {
+   "t": "Iker",
+   "seg": "pick1",
+   "s": 9.08,
+   "e": 9.302
+  },
+  {
+   "t": "Ferrán,",
+   "seg": "pick1",
+   "s": 9.342,
+   "e": 9.648
+  },
+  {
+   "t": "más",
+   "seg": "pick1",
+   "s": 9.808,
+   "e": 10.002
+  },
+  {
+   "t": "de",
+   "seg": "pick1",
+   "s": 10.042,
+   "e": 10.208
+  },
+  {
+   "t": "0,5",
+   "seg": "pick1",
+   "s": 10.248,
+   "e": 10.998
+  },
+  {
+   "t": "faltas",
+   "seg": "pick1",
+   "s": 11.038,
+   "e": 11.316
+  },
+  {
+   "t": "recibidas.",
+   "seg": "pick1",
+   "s": 11.356,
+   "e": 11.746
+  },
+  {
+   "t": "La",
+   "seg": "pick1",
+   "s": 12.066,
+   "e": 12.232
+  },
+  {
+   "t": "supera",
+   "seg": "pick1",
+   "s": 12.272,
+   "e": 12.55
+  },
+  {
+   "t": "en",
+   "seg": "pick1",
+   "s": 12.59,
+   "e": 12.756
+  },
+  {
+   "t": "8",
+   "seg": "pick1",
+   "s": 12.796,
+   "e": 13.018
+  },
+  {
+   "t": "de",
+   "seg": "pick1",
+   "s": 13.058,
+   "e": 13.224
+  },
+  {
+   "t": "sus",
+   "seg": "pick1",
+   "s": 13.264,
+   "e": 13.458
+  },
+  {
+   "t": "últimos",
+   "seg": "pick1",
+   "s": 13.498,
+   "e": 13.804
+  },
+  {
+   "t": "10",
+   "seg": "pick1",
+   "s": 13.844,
+   "e": 14.066
+  },
+  {
+   "t": "y",
+   "seg": "pick1",
+   "s": 14.106,
+   "e": 14.244
+  },
+  {
+   "t": "promedia",
+   "seg": "pick1",
+   "s": 14.284,
+   "e": 14.618
+  },
+  {
+   "t": "2",
+   "seg": "pick1",
+   "s": 14.658,
+   "e": 14.852
+  },
+  {
+   "t": "por",
+   "seg": "pick1",
+   "s": 14.892,
+   "e": 15.086
+  },
+  {
+   "t": "noventa.",
+   "seg": "pick1",
+   "s": 15.126,
+   "e": 15.46
+  },
+  {
+   "t": "Y",
+   "seg": "pick1",
+   "s": 15.78,
+   "e": 15.918
+  },
+  {
+   "t": "el",
+   "seg": "pick1",
+   "s": 15.958,
+   "e": 16.124
+  },
+  {
+   "t": "Sporting",
+   "seg": "pick1",
+   "s": 16.164,
+   "e": 16.498
+  },
+  {
+   "t": "Valle",
+   "seg": "pick1",
+   "s": 16.538,
+   "e": 16.788
+  },
+  {
+   "t": "Azul",
+   "seg": "pick1",
+   "s": 16.828,
+   "e": 17.05
+  },
+  {
+   "t": "comete",
+   "seg": "pick1",
+   "s": 17.09,
+   "e": 17.368
+  },
+  {
+   "t": "8,6",
+   "seg": "pick1",
+   "s": 17.408,
+   "e": 18.13
+  },
+  {
+   "t": "faltas",
+   "seg": "pick1",
+   "s": 18.17,
+   "e": 18.448
+  },
+  {
+   "t": "por",
+   "seg": "pick1",
+   "s": 18.488,
+   "e": 18.682
+  },
+  {
+   "t": "partido.",
+   "seg": "pick1",
+   "s": 18.722,
+   "e": 19.056
+  },
+  {
+   "t": "Solo",
+   "seg": "pick1",
+   "s": 19.376,
+   "e": 19.598
+  },
+  {
+   "t": "si",
+   "seg": "pick1",
+   "s": 19.638,
+   "e": 19.804
+  },
+  {
+   "t": "es",
+   "seg": "pick1",
+   "s": 19.844,
+   "e": 20.01
+  },
+  {
+   "t": "titular.",
+   "seg": "pick1",
+   "s": 20.05,
+   "e": 20.384
+  },
+  {
+   "t": "Segunda:",
+   "seg": "pick2",
+   "s": 20.704,
+   "e": 21.038
+  },
+  {
+   "t": "Bruno",
+   "seg": "pick2",
+   "s": 21.198,
+   "e": 21.448
+  },
+  {
+   "t": "Olmedo,",
+   "seg": "pick2",
+   "s": 21.488,
+   "e": 21.794
+  },
+  {
+   "t": "más",
+   "seg": "pick2",
+   "s": 21.954,
+   "e": 22.148
+  },
+  {
+   "t": "de",
+   "seg": "pick2",
+   "s": 22.188,
+   "e": 22.354
+  },
+  {
+   "t": "0,5",
+   "seg": "pick2",
+   "s": 22.394,
+   "e": 23.144
+  },
+  {
+   "t": "entradas.",
+   "seg": "pick2",
+   "s": 23.184,
+   "e": 23.546
+  },
+  {
+   "t": "La",
+   "seg": "pick2",
+   "s": 23.866,
+   "e": 24.032
+  },
+  {
+   "t": "supera",
+   "seg": "pick2",
+   "s": 24.072,
+   "e": 24.35
+  },
+  {
+   "t": "en",
+   "seg": "pick2",
+   "s": 24.39,
+   "e": 24.556
+  },
+  {
+   "t": "8",
+   "seg": "pick2",
+   "s": 24.596,
+   "e": 24.818
+  },
+  {
+   "t": "de",
+   "seg": "pick2",
+   "s": 24.858,
+   "e": 25.024
+  },
+  {
+   "t": "sus",
+   "seg": "pick2",
+   "s": 25.064,
+   "e": 25.258
+  },
+  {
+   "t": "últimos",
+   "seg": "pick2",
+   "s": 25.298,
+   "e": 25.604
+  },
+  {
+   "t": "10",
+   "seg": "pick2",
+   "s": 25.644,
+   "e": 25.866
+  },
+  {
+   "t": "y",
+   "seg": "pick2",
+   "s": 25.906,
+   "e": 26.044
+  },
+  {
+   "t": "promedia",
+   "seg": "pick2",
+   "s": 26.084,
+   "e": 26.418
+  },
+  {
+   "t": "2",
+   "seg": "pick2",
+   "s": 26.458,
+   "e": 26.652
+  },
+  {
+   "t": "por",
+   "seg": "pick2",
+   "s": 26.692,
+   "e": 26.886
+  },
+  {
+   "t": "noventa.",
+   "seg": "pick2",
+   "s": 26.926,
+   "e": 27.26
+  },
+  {
+   "t": "Y",
+   "seg": "pick2",
+   "s": 27.58,
+   "e": 27.718
+  },
+  {
+   "t": "el",
+   "seg": "pick2",
+   "s": 27.758,
+   "e": 27.924
+  },
+  {
+   "t": "Real",
+   "seg": "pick2",
+   "s": 27.964,
+   "e": 28.186
+  },
+  {
+   "t": "Costa",
+   "seg": "pick2",
+   "s": 28.226,
+   "e": 28.476
+  },
+  {
+   "t": "CF",
+   "seg": "pick2",
+   "s": 28.516,
+   "e": 28.682
+  },
+  {
+   "t": "sufre",
+   "seg": "pick2",
+   "s": 28.722,
+   "e": 28.972
+  },
+  {
+   "t": "19,4",
+   "seg": "pick2",
+   "s": 29.012,
+   "e": 29.958
+  },
+  {
+   "t": "entradas",
+   "seg": "pick2",
+   "s": 29.998,
+   "e": 30.332
+  },
+  {
+   "t": "por",
+   "seg": "pick2",
+   "s": 30.372,
+   "e": 30.566
+  },
+  {
+   "t": "partido.",
+   "seg": "pick2",
+   "s": 30.606,
+   "e": 30.94
+  },
+  {
+   "t": "Solo",
+   "seg": "pick2",
+   "s": 31.26,
+   "e": 31.482
+  },
+  {
+   "t": "si",
+   "seg": "pick2",
+   "s": 31.522,
+   "e": 31.688
+  },
+  {
+   "t": "es",
+   "seg": "pick2",
+   "s": 31.728,
+   "e": 31.894
+  },
+  {
+   "t": "titular.",
+   "seg": "pick2",
+   "s": 31.934,
+   "e": 32.268
+  },
+  {
+   "t": "Y",
+   "seg": "pick3",
+   "s": 32.588,
+   "e": 32.726
+  },
+  {
+   "t": "la",
+   "seg": "pick3",
+   "s": 32.766,
+   "e": 32.932
+  },
+  {
+   "t": "tercera,",
+   "seg": "pick3",
+   "s": 32.972,
+   "e": 33.306
+  },
+  {
+   "t": "mi",
+   "seg": "pick3",
+   "s": 33.466,
+   "e": 33.632
+  },
+  {
+   "t": "favorita:",
+   "seg": "pick3",
+   "s": 33.672,
+   "e": 34.034
+  },
+  {
+   "t": "Marco",
+   "seg": "pick3",
+   "s": 34.194,
+   "e": 34.444
+  },
+  {
+   "t": "Ibarra,",
+   "seg": "pick3",
+   "s": 34.484,
+   "e": 34.79
+  },
+  {
+   "t": "más",
+   "seg": "pick3",
+   "s": 34.95,
+   "e": 35.144
+  },
+  {
+   "t": "de",
+   "seg": "pick3",
+   "s": 35.184,
+   "e": 35.35
+  },
+  {
+   "t": "0,5",
+   "seg": "pick3",
+   "s": 35.39,
+   "e": 36.14
+  },
+  {
+   "t": "faltas",
+   "seg": "pick3",
+   "s": 36.18,
+   "e": 36.458
+  },
+  {
+   "t": "cometidas.",
+   "seg": "pick3",
+   "s": 36.498,
+   "e": 36.888
+  },
+  {
+   "t": "La",
+   "seg": "pick3",
+   "s": 37.208,
+   "e": 37.374
+  },
+  {
+   "t": "supera",
+   "seg": "pick3",
+   "s": 37.414,
+   "e": 37.692
+  },
+  {
+   "t": "en",
+   "seg": "pick3",
+   "s": 37.732,
+   "e": 37.898
+  },
+  {
+   "t": "8",
+   "seg": "pick3",
+   "s": 37.938,
+   "e": 38.16
+  },
+  {
+   "t": "de",
+   "seg": "pick3",
+   "s": 38.2,
+   "e": 38.366
+  },
+  {
+   "t": "sus",
+   "seg": "pick3",
+   "s": 38.406,
+   "e": 38.6
+  },
+  {
+   "t": "últimos",
+   "seg": "pick3",
+   "s": 38.64,
+   "e": 38.946
+  },
+  {
+   "t": "10",
+   "seg": "pick3",
+   "s": 38.986,
+   "e": 39.208
+  },
+  {
+   "t": "y",
+   "seg": "pick3",
+   "s": 39.248,
+   "e": 39.386
+  },
+  {
+   "t": "promedia",
+   "seg": "pick3",
+   "s": 39.426,
+   "e": 39.76
+  },
+  {
+   "t": "1,6",
+   "seg": "pick3",
+   "s": 39.8,
+   "e": 40.494
+  },
+  {
+   "t": "por",
+   "seg": "pick3",
+   "s": 40.534,
+   "e": 40.728
+  },
+  {
+   "t": "noventa.",
+   "seg": "pick3",
+   "s": 40.768,
+   "e": 41.102
+  },
+  {
+   "t": "Y",
+   "seg": "pick3",
+   "s": 41.422,
+   "e": 41.56
+  },
+  {
+   "t": "el",
+   "seg": "pick3",
+   "s": 41.6,
+   "e": 41.766
+  },
+  {
+   "t": "FC",
+   "seg": "pick3",
+   "s": 41.806,
+   "e": 41.972
+  },
+  {
+   "t": "Nordhafen",
+   "seg": "pick3",
+   "s": 42.012,
+   "e": 42.374
+  },
+  {
+   "t": "recibe",
+   "seg": "pick3",
+   "s": 42.414,
+   "e": 42.692
+  },
+  {
+   "t": "10,8",
+   "seg": "pick3",
+   "s": 42.732,
+   "e": 43.454
+  },
+  {
+   "t": "faltas",
+   "seg": "pick3",
+   "s": 43.494,
+   "e": 43.772
+  },
+  {
+   "t": "por",
+   "seg": "pick3",
+   "s": 43.812,
+   "e": 44.006
+  },
+  {
+   "t": "partido.",
+   "seg": "pick3",
+   "s": 44.046,
+   "e": 44.38
+  },
+  {
+   "t": "Solo",
+   "seg": "pick3",
+   "s": 44.7,
+   "e": 44.922
+  },
+  {
+   "t": "si",
+   "seg": "pick3",
+   "s": 44.962,
+   "e": 45.128
+  },
+  {
+   "t": "es",
+   "seg": "pick3",
+   "s": 45.168,
+   "e": 45.334
+  },
+  {
+   "t": "titular.",
+   "seg": "pick3",
+   "s": 45.374,
+   "e": 45.708
+  },
+  {
+   "t": "Guárdatelo",
+   "seg": "outro",
+   "s": 46.028,
+   "e": 46.418
+  },
+  {
+   "t": "y",
+   "seg": "outro",
+   "s": 46.458,
+   "e": 46.596
+  },
+  {
+   "t": "comenta",
+   "seg": "outro",
+   "s": 46.636,
+   "e": 46.942
+  },
+  {
+   "t": "cuál",
+   "seg": "outro",
+   "s": 46.982,
+   "e": 47.204
+  },
+  {
+   "t": "ves",
+   "seg": "outro",
+   "s": 47.244,
+   "e": 47.438
+  },
+  {
+   "t": "más",
+   "seg": "outro",
+   "s": 47.478,
+   "e": 47.672
+  },
+  {
+   "t": "clara.",
+   "seg": "outro",
+   "s": 47.712,
+   "e": 47.99
+  },
+  {
+   "t": "Es",
+   "seg": "outro",
+   "s": 48.31,
+   "e": 48.476
+  },
+  {
+   "t": "análisis,",
+   "seg": "outro",
+   "s": 48.516,
+   "e": 48.878
+  },
+  {
+   "t": "no",
+   "seg": "outro",
+   "s": 49.038,
+   "e": 49.204
+  },
+  {
+   "t": "una",
+   "seg": "outro",
+   "s": 49.244,
+   "e": 49.438
+  },
+  {
+   "t": "garantía.",
+   "seg": "outro",
+   "s": 49.478,
+   "e": 49.84
+  },
+  {
+   "t": "Solo",
+   "seg": "outro",
+   "s": 50.16,
+   "e": 50.382
+  },
+  {
+   "t": "mayores",
+   "seg": "outro",
+   "s": 50.422,
+   "e": 50.728
+  },
+  {
+   "t": "de",
+   "seg": "outro",
+   "s": 50.768,
+   "e": 50.934
+  },
+  {
+   "t": "edad.",
+   "seg": "outro",
+   "s": 50.974,
+   "e": 51.224
+  }
+ ],
+ "picks": [
+  {
+   "rank": 3,
+   "player": "Iker Ferrán",
+   "initials": "IF",
+   "number": 6,
+   "team": "AC Belcanto",
+   "teamCode": "ACB",
+   "teamColor": "#7c3aed",
+   "opponent": "Sporting Valle Azul",
+   "competition": "LaLiga",
+   "kickoff": "21:00",
+   "isHome": false,
+   "selection": "Más de 0,5 faltas recibidas",
+   "market": "fouls_drawn",
+   "marketLabel": "faltas recibidas",
+   "line": 0.5,
+   "binary": false,
+   "probPct": 77,
+   "fairOdds": 1.29,
+   "minValueOdds": 1.33,
+   "refOdds": null,
+   "hits5": [
+    3,
+    5
+   ],
+   "hits10": [
+    8,
+    10
+   ],
+   "hits20": [
+    15,
+    19
+   ],
+   "last10": [
+    4,
+    2,
+    5,
+    4,
+    1,
+    0,
+    3,
+    2,
+    3,
+    0
+   ],
+   "last10Opp": [
+    "Atlético Meridiano",
+    "Sporting Valle Azul",
+    "Sporting Valle Azul",
+    "Real Costa CF",
+    "Sporting Valle Azul",
+    "Atlético Meridiano",
+    "Sporting Valle Azul",
+    "Sporting Valle Azul",
+    "Sporting Valle Azul",
+    "Real Costa CF"
+   ],
+   "per90": 1.97,
+   "posAvg": 0.8,
+   "oppValue": 8.6,
+   "oppAvg": 11.2,
+   "venuePer90": 2.72,
+   "expMin": 83,
+   "conditional": true,
+   "photo": null
+  },
+  {
+   "rank": 2,
+   "player": "Bruno Olmedo",
+   "initials": "BO",
+   "number": 5,
+   "team": "Atlético Meridiano",
+   "teamCode": "ATM",
+   "teamColor": "#d12f2f",
+   "opponent": "Real Costa CF",
+   "competition": "Champions League",
+   "kickoff": "18:30",
+   "isHome": false,
+   "selection": "Más de 0,5 entradas",
+   "market": "tackles",
+   "marketLabel": "entradas",
+   "line": 0.5,
+   "binary": false,
+   "probPct": 77,
+   "fairOdds": 1.29,
+   "minValueOdds": 1.33,
+   "refOdds": null,
+   "hits5": [
+    4,
+    5
+   ],
+   "hits10": [
+    8,
+    10
+   ],
+   "hits20": [
+    15,
+    19
+   ],
+   "last10": [
+    2,
+    4,
+    3,
+    0,
+    1,
+    1,
+    2,
+    0,
+    1,
+    2
+   ],
+   "last10Opp": [
+    "AC Belcanto",
+    "Real Costa CF",
+    "Olympique Rivage",
+    "FC Nordhafen",
+    "AC Belcanto",
+    "Olympique Rivage",
+    "Real Costa CF",
+    "FC Nordhafen",
+    "AC Belcanto",
+    "Sporting Valle Azul"
+   ],
+   "per90": 2.02,
+   "posAvg": 1.9,
+   "oppValue": 19.4,
+   "oppAvg": 19.2,
+   "venuePer90": 1.93,
+   "expMin": 73,
+   "conditional": true,
+   "photo": null
+  },
+  {
+   "rank": 1,
+   "player": "Marco Ibarra",
+   "initials": "MI",
+   "number": 7,
+   "team": "Olympique Rivage",
+   "teamCode": "OLR",
+   "teamColor": "#0ea5e9",
+   "opponent": "FC Nordhafen",
+   "competition": "Premier League",
+   "kickoff": "21:00",
+   "isHome": false,
+   "selection": "Más de 0,5 faltas cometidas",
+   "market": "fouls_committed",
+   "marketLabel": "faltas cometidas",
+   "line": 0.5,
+   "binary": false,
+   "probPct": 81,
+   "fairOdds": 1.24,
+   "minValueOdds": 1.27,
+   "refOdds": null,
+   "hits5": [
+    4,
+    5
+   ],
+   "hits10": [
+    8,
+    10
+   ],
+   "hits20": [
+    12,
+    15
+   ],
+   "last10": [
+    1,
+    2,
+    0,
+    2,
+    1,
+    0,
+    2,
+    2,
+    2,
+    5
+   ],
+   "last10Opp": [
+    "Sporting Valle Azul",
+    "Sporting Valle Azul",
+    "FC Nordhafen",
+    "Sporting Valle Azul",
+    "FC Nordhafen",
+    "Atlético Meridiano",
+    "FC Nordhafen",
+    "Real Costa CF",
+    "FC Nordhafen",
+    "FC Nordhafen"
+   ],
+   "per90": 1.62,
+   "posAvg": 1.15,
+   "oppValue": 10.8,
+   "oppAvg": 10.6,
+   "venuePer90": 2.06,
+   "expMin": 86,
+   "conditional": true,
+   "photo": null
+  }
+ ],
+ "audio": "_run/voice.mp3",
+ "music": null,
+ "musicVolume": 0.1,
+ "sfx": {},
+ "disclaimer": "+18 · Juega con responsabilidad · jugarbien.es"
+}

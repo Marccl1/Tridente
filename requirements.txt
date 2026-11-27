@@ -1,0 +1,3 @@
+requests>=2.31
+num2words>=0.5.13
+pytest>=8.0

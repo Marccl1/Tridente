@@ -1,0 +1,23 @@
+{
+  "_info": "Ajustes de TRIDENTE. Edítalos en GitHub (lápiz ✏️ → Commit changes). Horas en Europe/Madrid.",
+  "paused": false,
+  "generation_hour": 10,
+  "adaptive_schedule": true,
+  "lead_hours": 3,
+  "min_picks": 2,
+  "max_picks": 3,
+  "max_fixtures": 5,
+  "history_matches": 10,
+  "enabled_markets": ["shots", "shots_on_target", "saves", "fouls_committed", "fouls_drawn", "tackles", "cards"],
+  "llm_provider": "template",
+  "voice": {
+    "model_id": "eleven_multilingual_v2",
+    "stability": 0.45,
+    "similarity_boost": 0.8,
+    "style": 0.15,
+    "speed": 1.03,
+    "use_speaker_boost": true,
+    "attribution": true
+  },
+  "brand": {"name": "TRIDENTE", "handle": "@tridente.datos"}
+}

@@ -1,0 +1,73 @@
+name: Planificador
+
+# Cada 30 minutos (de ~7:00 a ~23:30 hora de Madrid) decide qué toca hacer.
+# GitHub ejecuta los cron en UTC y puede retrasarlos unos minutos.
+on:
+  schedule:
+    - cron: "7,37 6-22 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: tridente-scheduler
+  cancel-in-progress: false
+
+jobs:
+  decide:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    outputs:
+      generate: ${{ steps.d.outputs.generate }}
+      verify_run: ${{ steps.d.outputs.verify_run }}
+      verify_final: ${{ steps.d.outputs.verify_final }}
+      settle: ${{ steps.d.outputs.settle }}
+      cleanup: ${{ steps.d.outputs.cleanup }}
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+      API_FOOTBALL_HOST: ${{ vars.API_FOOTBALL_HOST || 'v3.football.api-sports.io' }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      DASHBOARD_URL: ${{ vars.DASHBOARD_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements.txt
+      - id: d
+        run: python -m pipeline.scheduler
+
+  generate:
+    needs: decide
+    if: needs.decide.outputs.generate == 'true'
+    uses: ./.github/workflows/pipeline.yml
+    with:
+      step: all
+    secrets: inherit
+
+  maintenance:
+    needs: decide
+    if: needs.decide.outputs.verify_run != '' || needs.decide.outputs.settle == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+      API_FOOTBALL_HOST: ${{ vars.API_FOOTBALL_HOST || 'v3.football.api-sports.io' }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      DASHBOARD_URL: ${{ vars.DASHBOARD_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements.txt
+      - name: Verificar alineaciones
+        if: needs.decide.outputs.verify_run != ''
+        run: python -m pipeline.run --step verify --run-id ${{ needs.decide.outputs.verify_run }} ${{ needs.decide.outputs.verify_final == 'true' && '--final' || '' }}
+      - name: Liquidar resultados y limpiar
+        if: needs.decide.outputs.settle == 'true'
+        run: |
+          python -m pipeline.run --step settle
+          python -m pipeline.run --step cleanup

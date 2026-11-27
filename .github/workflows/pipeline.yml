@@ -1,0 +1,96 @@
+name: Pipeline
+
+# Genera / regenera el contenido. Lo lanzan el planificador, el panel móvil
+# (vía la Edge Function "dispatch") o tú mismo desde GitHub → Actions → Run workflow.
+on:
+  workflow_dispatch:
+    inputs:
+      step:
+        description: "Paso inicial"
+        type: choice
+        default: all
+        options: [all, analyze, script, voice, render, caption, verify, settle]
+      run_id:
+        description: "ID de la ejecución (vacío = hoy)"
+        type: string
+        required: false
+      date:
+        description: "Fecha YYYY-MM-DD (vacío = hoy)"
+        type: string
+        required: false
+      only:
+        description: "Ejecutar solo ese paso"
+        type: boolean
+        default: false
+  workflow_call:
+    inputs:
+      step: {type: string, default: all}
+      run_id: {type: string, required: false}
+      date: {type: string, required: false}
+      only: {type: boolean, default: false}
+
+concurrency:
+  group: tridente-pipeline-${{ inputs.run_id || inputs.date || 'today' }}
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+      API_FOOTBALL_HOST: ${{ vars.API_FOOTBALL_HOST || 'v3.football.api-sports.io' }}
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL || 'claude-sonnet-5-5' }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      OPENAI_MODEL: ${{ vars.OPENAI_MODEL || 'gpt-5-mini' }}
+      THESTATSAPI_KEY: ${{ secrets.THESTATSAPI_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      DASHBOARD_URL: ${{ vars.DASHBOARD_URL }}
+      TZ: Europe/Madrid
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Node + Remotion
+        if: ${{ !contains(fromJSON('["verify","settle","caption"]'), inputs.step) }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: video/package-lock.json
+
+      - name: Instalar dependencias de vídeo
+        if: ${{ !contains(fromJSON('["verify","settle","caption"]'), inputs.step) }}
+        working-directory: video
+        run: |
+          npm ci --no-audit --no-fund
+          npx remotion browser ensure
+
+      - name: Ejecutar
+        run: |
+          ARGS="--step ${{ inputs.step }}"
+          [ -n "${{ inputs.run_id }}" ] && ARGS="$ARGS --run-id ${{ inputs.run_id }}"
+          [ -n "${{ inputs.date }}" ] && ARGS="$ARGS --date ${{ inputs.date }}"
+          [ "${{ inputs.only }}" = "true" ] && ARGS="$ARGS --only"
+          python -m pipeline.run $ARGS
+
+      - name: Guardar archivos de depuración
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: debug-${{ github.run_id }}
+          path: .work/**/props.json
+          retention-days: 3
+          if-no-files-found: ignore

@@ -1,0 +1,10 @@
+.env
+.work/
+__pycache__/
+*.pyc
+video/node_modules/
+video/out/
+video/public/_run/
+video/public/_assets/
+video/_still.mjs
+dashboard/demo/
