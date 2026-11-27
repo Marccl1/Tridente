@@ -68,7 +68,7 @@ class ESPNSource:
         from .providers import espn
         self.espn, self.max_fixtures, self.history = espn, max_fixtures, history
         self._events: dict[int, dict] = {}
-        self._pool: list[dict] | None = None
+        self._team_slug: dict[int, str] = {}
 
     def day_fixtures(self, day: str, league_ids: set[int]) -> list[dict]:
         d = datetime.fromisoformat(day).date()
@@ -79,6 +79,8 @@ class ESPNSource:
                 continue
             self._events[ev["id"]] = ev
             h, a = ev["home"], ev["away"]
+            if ev["slug"] in self.espn.DOMESTIC:
+                self._team_slug[h["id"]] = self._team_slug[a["id"]] = ev["slug"]
             out.append({"fixture_id": ev["id"], "league_id": ev["league_id"], "competition": ev["league"],
                         "kickoff": ev["date"], "referee": None, "home_id": h["id"], "away_id": a["id"],
                         "home": h["name"], "away": a["name"], "home_code": h.get("code"), "away_code": a.get("code"),
@@ -91,9 +93,7 @@ class ESPNSource:
         return out
 
     def team_history(self, team_id: int) -> list[dict]:
-        if self._pool is None:
-            self._pool = self.espn.recent_events()
-        evs = self.espn.team_last_events(team_id, self.history, self._pool)
+        evs = self.espn.team_recent(team_id, self.history, self._team_slug.get(team_id))
         out = []
         for ev in evs:
             sm = self.espn.summary(ev)

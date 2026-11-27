@@ -100,7 +100,10 @@ def run_espn(s: dict) -> str:
         lines.append(f"Prueba con {sample['home']}:")
         try:
             hist = src.team_history(sample["home_id"])
-            lines.append(("✅" if hist else "❌") + f" Historial: {len(hist)} partidos con estadísticas")
+            lines.append(("✅" if hist else "❌") + f" Historial: {len(hist)} partidos con estadísticas"
+                         f" · vía {espn.last_strategy.get(sample['home_id'], '?')}")
+            if espn.last_errors:
+                lines.append("Avisos: " + " | ".join(dict.fromkeys(espn.last_errors))[:700])
             if hist:
                 rows = [p for p in hist[0]["players"] if p["team_id"] == sample["home_id"]]
                 tot = {k: sum(p[k] for p in rows) for k in ("shots", "shots_on_target", "fouls_committed", "fouls_drawn", "saves", "cards")}

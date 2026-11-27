@@ -118,6 +118,64 @@ def team_last_events(team_id: int, n: int, pool: list[dict]) -> list[dict]:
     return mine[:n]
 
 
+DOMESTIC = {"esp.1": ["esp.copa_del_rey"], "eng.1": ["eng.fa", "eng.league_cup"], "ger.1": ["ger.dfb_pokal"],
+            "ita.1": ["ita.coppa_italia"], "fra.1": ["fra.coupe_de_france"]}
+UEFA = ["uefa.champions", "uefa.europa", "uefa.europa.conf"]
+last_errors: list[str] = []
+last_strategy: dict[int, str] = {}
+
+
+def team_schedule(slug: str, team_id: int) -> list[dict]:
+    day = datetime.now(timezone.utc).strftime("%Y%m%d")
+
+    def fetch():
+        data = _get(f"{slug}/teams/{team_id}/schedule")
+        return [_slim_event(e, slug) for e in data.get("events", []) or []]
+
+    return cached(f"espn:sched:{slug}:{team_id}:{day}", 20, fetch)
+
+
+def team_recent(team_id: int, n: int, league_slug: str | None) -> list[dict]:
+    """Últimos n partidos terminados del equipo. Prueba, por orden:
+    A) calendario del equipo por competición, B) marcadores por rango, C) marcadores día a día."""
+    leagues = [league_slug] if league_slug in DOMESTIC else list(DOMESTIC)
+    slugs = leagues + [c for lg in leagues for c in DOMESTIC.get(lg, [])] + UEFA
+    found: dict[int, dict] = {}
+
+    def add(evs):
+        for e in evs:
+            if e["completed"] and team_id in (e["home"]["id"], e["away"]["id"]):
+                found[e["id"]] = e
+
+    for slug in slugs:  # A
+        try:
+            add(team_schedule(slug, team_id))
+        except Exception as ex:
+            last_errors.append(f"calendario {slug}: {str(ex)[:120]}")
+    if len(found) >= min(n, 5):
+        last_strategy[team_id] = "calendario del equipo"
+    else:
+        today = datetime.now(timezone.utc).date()
+        for slug in leagues + UEFA:  # B
+            try:
+                add(scoreboard(slug, today - timedelta(days=60), today - timedelta(days=1)))
+            except Exception as ex:
+                last_errors.append(f"rango {slug}: {str(ex)[:120]}")
+        last_strategy[team_id] = "marcadores por rango"
+        if len(found) < min(n, 5):  # C: día a día (cada día terminado queda en caché para siempre)
+            last_strategy[team_id] = "marcadores día a día"
+            d = today - timedelta(days=1)
+            while len(found) < n and d >= today - timedelta(days=50):
+                for slug in leagues + UEFA:
+                    try:
+                        add(scoreboard(slug, d))
+                    except Exception as ex:
+                        last_errors.append(f"día {slug} {d}: {str(ex)[:80]}")
+                d -= timedelta(days=1)
+    out = sorted(found.values(), key=lambda e: e["date"], reverse=True)
+    return out[:n]
+
+
 # ------------------------------------------------------------------ detalle de partido
 STAT_MAP = {"shots": "totalShots", "shots_on_target": "shotsOnTarget", "goals": "totalGoals",
             "assists": "goalAssists", "saves": "saves", "fouls_committed": "foulsCommitted",
