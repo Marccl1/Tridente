@@ -78,6 +78,13 @@ jobs:
           npm ci --no-audit --no-fund
           npx remotion browser ensure
 
+      - name: Recuperar caché de datos (ahorra peticiones del plan gratis)
+        uses: actions/cache/restore@v4
+        with:
+          path: .work/localdb/cache.json
+          key: apicache-${{ github.run_id }}
+          restore-keys: apicache-
+
       - name: Ejecutar
         run: |
           ARGS="--step ${{ inputs.step }}"
@@ -85,6 +92,13 @@ jobs:
           [ -n "${{ inputs.date }}" ] && ARGS="$ARGS --date ${{ inputs.date }}"
           [ "${{ inputs.only }}" = "true" ] && ARGS="$ARGS --only"
           python -m pipeline.run $ARGS
+
+      - name: Guardar caché de datos
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .work/localdb/cache.json
+          key: apicache-${{ github.run_id }}
 
       - name: Guardar archivos de depuración
         if: failure()

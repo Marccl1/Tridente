@@ -90,9 +90,46 @@ def fixtures_on(day: str) -> list[dict]:
     return cached(f"af:fixtures:{day}", 2, lambda: _get("/fixtures", {"date": day, "timezone": "Europe/Madrid"}))
 
 
+FINISHED = {"FT", "AET", "PEN"}
+_last_blocked = False  # el plan gratuito no permite el parámetro "last"
+
+
+def current_season(d: datetime | None = None) -> int:
+    """Temporada de API-Football = año de inicio (2026/27 → 2026)."""
+    d = d or datetime.now(timezone.utc)
+    return d.year if d.month >= 7 else d.year - 1
+
+
 def team_last_fixtures(team_id: int, n: int = 20) -> list[dict]:
-    return cached(f"af:last:{team_id}:{n}:{datetime.now(timezone.utc):%Y-%m-%d}", 20,
-                  lambda: _get("/fixtures", {"team": team_id, "last": n, "timezone": "Europe/Madrid"}))
+    """Últimos n partidos terminados del equipo (todas las competiciones).
+    Plan de pago: parámetro `last`. Plan gratuito: temporada completa del equipo y se
+    toman los n más recientes (una petición por equipo, cacheada en el día)."""
+    global _last_blocked
+    day = f"{datetime.now(timezone.utc):%Y-%m-%d}"
+    if not _last_blocked:
+        try:
+            return cached(f"af:last:{team_id}:{n}:{day}", 20,
+                          lambda: _get("/fixtures", {"team": team_id, "last": n, "timezone": "Europe/Madrid"}))
+        except RuntimeError as e:
+            if "last" not in str(e).lower():
+                raise
+            _last_blocked = True
+            log.event("api-football", "Plan gratuito: sin parámetro 'last', uso la temporada completa del equipo", "warn")
+
+    def season_fixtures():
+        season = current_season()
+        rows = _get("/fixtures", {"team": team_id, "season": season, "timezone": "Europe/Madrid"})
+        done = [f for f in rows if f["fixture"]["status"]["short"] in FINISHED]
+        if len(done) < n:  # inicio de temporada: completa con la anterior
+            try:
+                prev = _get("/fixtures", {"team": team_id, "season": season - 1, "timezone": "Europe/Madrid"})
+                done += [f for f in prev if f["fixture"]["status"]["short"] in FINISHED]
+            except RuntimeError:
+                pass
+        done.sort(key=lambda f: f["fixture"]["date"], reverse=True)
+        return done[:n]
+
+    return cached(f"af:teamseason:{team_id}:{n}:{day}", 20, season_fixtures)
 
 
 def fixture_details(fixture_ids: list[int]) -> dict[int, dict]:

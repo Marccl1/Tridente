@@ -43,16 +43,22 @@ def run() -> str:
     if sample:
         tid = sample["teams"]["home"]["id"]
         lines.append(f"Prueba con {sample['teams']['home']['name']}:")
+        ids = []
         try:
             last = af.team_last_fixtures(tid, int(s.get("history_matches") or 10))
             ids = [f["fixture"]["id"] for f in last if f["fixture"]["status"]["short"] in ("FT", "AET", "PEN")]
-            lines.append(f"✅ Historial: {len(ids)} partidos terminados")
-            det = af.fixture_details(ids[:2])
-            n = sum(len(d["players"]) for d in det.values())
-            shots = sum(p["shots"] + p["fouls_committed"] + p["tackles"] for d in det.values() for p in d["players"])
-            lines.append(("✅" if n and shots else "⚠️") + f" Estadísticas de jugadores: {n} filas en 2 partidos")
+            via = "temporada completa (plan gratis)" if af._last_blocked else "parámetro last"
+            lines.append(f"{'✅' if ids else '⚠️'} Historial: {len(ids)} partidos terminados · vía {via}")
         except Exception as e:
-            lines.append(f"❌ Historial/estadísticas: {e}")
+            lines.append(f"❌ Historial: {e}")
+        if ids:
+            try:
+                det = af.fixture_details(ids[:3])
+                n = sum(len(d["players"]) for d in det.values())
+                acts = sum(p["shots"] + p["fouls_committed"] + p["tackles"] for d in det.values() for p in d["players"])
+                lines.append(("✅" if n and acts else "⚠️") + f" Estadísticas de jugadores: {n} filas en {len(det)} partidos")
+            except Exception as e:
+                lines.append(f"❌ Estadísticas de jugadores: {e}")
         try:
             af.injuries(sample["fixture"]["id"])
             lines.append("✅ Lesiones y sanciones")
