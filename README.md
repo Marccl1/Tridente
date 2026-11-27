@@ -9,7 +9,7 @@ desde el móvil.
 ## Puesta en marcha en modo gratuito (sin Supabase)
 
 1. **Secrets** (Settings → Secrets and variables → Actions → *New repository secret*):
-   `ELEVENLABS_API_KEY`, `ELEVENLABS_VOICE_ID`, `API_FOOTBALL_KEY`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`.
+   `ELEVENLABS_API_KEY`, `API_FOOTBALL_KEY`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`.
 2. **Probar ya:** Actions → *Pipeline* → *Run workflow* (paso `all`). En ~10 min llega el Reel a Telegram.
 3. **Automático:** el *Planificador* genera cada día a la hora de `settings.json` (10:00 por defecto,
    antes si el primer partido es temprano). Para pausar: `"paused": true` en `settings.json`.

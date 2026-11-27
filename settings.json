@@ -8,9 +8,19 @@
   "max_picks": 3,
   "max_fixtures": 5,
   "history_matches": 10,
-  "enabled_markets": ["shots", "shots_on_target", "saves", "fouls_committed", "fouls_drawn", "tackles", "cards"],
+  "enabled_markets": [
+    "shots",
+    "shots_on_target",
+    "saves",
+    "fouls_committed",
+    "fouls_drawn",
+    "tackles",
+    "cards"
+  ],
   "llm_provider": "template",
   "voice": {
+    "voice_id": "iP95p4xoKVk53GoZ742B",
+    "_voz": "Chris (voz estándar de ElevenLabs, válida en el plan gratis)",
     "model_id": "eleven_multilingual_v2",
     "stability": 0.45,
     "similarity_boost": 0.8,
@@ -19,5 +29,8 @@
     "use_speaker_boost": true,
     "attribution": true
   },
-  "brand": {"name": "TRIDENTE", "handle": "@tridente.datos"}
+  "brand": {
+    "name": "TRIDENTE",
+    "handle": "@tridente.datos"
+  }
 }

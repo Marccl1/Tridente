@@ -102,7 +102,8 @@ def synthesize(segments: list[tuple[str, str]], out_mp3: Path, voice: dict, pron
     pron = load_pronunciations(pron_extra)
     text, tokens = build_tokens(segments, pron)
 
-    if not (config.ELEVENLABS_API_KEY and config.ELEVENLABS_VOICE_ID):
+    voice_id = voice.get("voice_id") or config.ELEVENLABS_VOICE_ID  # settings.json manda sobre el secreto
+    if not (config.ELEVENLABS_API_KEY and voice_id):
         words, dur = _estimate_alignment(tokens)
         _silence(out_mp3, dur)
         log.event("voice", "ElevenLabs no configurado: audio silencioso con tiempos estimados (solo pruebas)", "warn")
@@ -114,7 +115,7 @@ def synthesize(segments: list[tuple[str, str]], out_mp3: Path, voice: dict, pron
     body = {"text": text, "model_id": voice.get("model_id", "eleven_multilingual_v2"), "voice_settings": vs}
     if voice.get("language_code", "es"):
         body["language_code"] = voice.get("language_code", "es")
-    url = f"https://api.elevenlabs.io/v1/text-to-speech/{config.ELEVENLABS_VOICE_ID}/with-timestamps?output_format={voice.get('output_format', 'mp3_44100_128')}"
+    url = f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}/with-timestamps?output_format={voice.get('output_format', 'mp3_44100_128')}"
     try:
         r = request("POST", url, headers={"xi-api-key": config.ELEVENLABS_API_KEY}, json=body, timeout=180, retries=3).json()
     except Exception as e:
