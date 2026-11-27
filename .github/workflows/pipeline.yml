@@ -64,6 +64,10 @@ jobs:
 
       - run: pip install -r requirements.txt
 
+      - name: Instalar FFmpeg
+        if: ${{ !contains(fromJSON('["verify","settle","diagnose"]'), inputs.step) }}
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null && ffmpeg -version | head -1
+
       - name: Node + Remotion
         if: ${{ !contains(fromJSON('["verify","settle","caption","diagnose"]'), inputs.step) }}
         uses: actions/setup-node@v4
@@ -82,7 +86,9 @@ jobs:
       - name: Recuperar caché de datos (ahorra peticiones del plan gratis)
         uses: actions/cache/restore@v4
         with:
-          path: .work/localdb/cache.json
+          path: |
+            .work/localdb/cache.json
+            .work/localdb/tts
           key: apicache-${{ github.run_id }}
           restore-keys: apicache-
 
@@ -99,7 +105,9 @@ jobs:
         if: always()
         uses: actions/cache/save@v4
         with:
-          path: .work/localdb/cache.json
+          path: |
+            .work/localdb/cache.json
+            .work/localdb/tts
           key: apicache-${{ github.run_id }}
 
       - name: Guardar archivos de depuración

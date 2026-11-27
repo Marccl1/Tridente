@@ -109,12 +109,25 @@ def synthesize(segments: list[tuple[str, str]], out_mp3: Path, voice: dict, pron
         log.event("voice", "ElevenLabs no configurado: audio silencioso con tiempos estimados (solo pruebas)", "warn")
         return _package(words, dur, text, estimated=True)
 
+    # Caché de voz: si el mismo texto ya se narró con la misma voz y ajustes, no se gastan créditos
+    import hashlib
+    import shutil
+    cache_dir = config.WORK / "localdb" / "tts"
+    cache_dir.mkdir(parents=True, exist_ok=True)
+
     vs = {"stability": voice.get("stability", 0.38), "similarity_boost": voice.get("similarity_boost", 0.8),
           "style": voice.get("style", 0.32), "use_speaker_boost": voice.get("use_speaker_boost", True),
           "speed": speed_override or voice.get("speed", 1.06)}
     body = {"text": text, "model_id": voice.get("model_id", "eleven_multilingual_v2"), "voice_settings": vs}
     if voice.get("language_code", "es"):
         body["language_code"] = voice.get("language_code", "es")
+    key = hashlib.sha1(json.dumps([text, voice_id, body["model_id"], vs], sort_keys=True).encode()).hexdigest()[:20]
+    hit_mp3, hit_json = cache_dir / f"{key}.mp3", cache_dir / f"{key}.json"
+    if hit_mp3.exists() and hit_json.exists():
+        shutil.copy(hit_mp3, out_mp3)
+        cached_v = json.loads(hit_json.read_text())
+        log.event("voice", "Narración reutilizada de la caché (0 créditos)")
+        return _package(cached_v["words"], cached_v["duration"], text, estimated=False)
     url = f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}/with-timestamps?output_format={voice.get('output_format', 'mp3_44100_128')}"
     try:
         r = request("POST", url, headers={"xi-api-key": config.ELEVENLABS_API_KEY}, json=body, timeout=180, retries=3).json()
@@ -137,6 +150,8 @@ def synthesize(segments: list[tuple[str, str]], out_mp3: Path, voice: dict, pron
             break
         words.append({"t": tok["t"], "seg": tok["seg"], "s": round(starts[c0], 3), "e": round(ends[max(c0, c1)], 3)})
     dur = probe_duration(out_mp3)
+    shutil.copy(out_mp3, hit_mp3)
+    hit_json.write_text(json.dumps({"words": words, "duration": dur}))
     return _package(words, dur, text, estimated=False)
 
 
