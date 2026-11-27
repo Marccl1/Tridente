@@ -176,7 +176,7 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "voice": {"model_id": "eleven_multilingual_v2", "stability": 0.45, "similarity_boost": 0.80,
               "style": 0.15, "speed": 1.03, "use_speaker_boost": True, "attribution": True},
     "llm_provider": "anthropic", "monthly_budget_usd": 40, "keep_videos": 25,
-    "instagram_autopublish": False, "brand": {"name": "TRIDENTE", "handle": "@tridente.datos"},
+    "instagram_autopublish": False, "brand": {"name": "PROP DEL DÍA", "handle": "@propdeldia"},
     "max_fixtures": 0, "history_matches": 20,   # 0 = sin límite; en plan gratuito: 5 partidos, 10 de historial
 }
 

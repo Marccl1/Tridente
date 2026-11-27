@@ -377,13 +377,16 @@ def analyze_day(source: DataSource, day: str, settings: dict, odds_loader=None, 
         return {"date": day, "fixtures": [], "candidates": [], "picks": [], "summary": {"fixtures": 0}}
 
     team_ids = {fx["home_id"] for fx in fixtures} | {fx["away_id"] for fx in fixtures}
-    histories = {}
+    histories, errors = {}, []
     for tid in team_ids:
         try:
             histories[tid] = source.team_history(tid)
         except Exception as e:
             say("analyze", f"Sin historial para equipo {tid}: {e}", "warn")
+            errors.append(str(e))
             histories[tid] = []
+    if errors and not any(histories.values()):
+        raise RuntimeError(f"No se pudo descargar el historial de ningún equipo: {errors[0][:300]}")
     profiles = team_profiles(histories)
     refs = referee_profiles(histories)
     all_players = [ph for tid in team_ids for ph in player_histories(tid, histories[tid]).values()]

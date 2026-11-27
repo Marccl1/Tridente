@@ -11,7 +11,7 @@ FPS = 30
 MIN_S, MAX_S = 50.0, 60.0
 DAYS = ["LUNES", "MARTES", "MIÉRCOLES", "JUEVES", "VIERNES", "SÁBADO", "DOMINGO"]
 MONTHS = ["ENE", "FEB", "MAR", "ABR", "MAY", "JUN", "JUL", "AGO", "SEP", "OCT", "NOV", "DIC"]
-ACCENTS = ["#C6FF3D", "#3DF5FF", "#FFB23D"]
+ACCENTS = ["#B8F53D"]  # lima del logotipo PROP DEL DÍA (la variedad la dan fondo, brillo y música)
 PATTERNS = ["grid", "diagonal", "dots"]
 
 

@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {Background} from './components/Background';
-import {Mark} from './components/Logo';
+import {PropLogo} from './components/Logo';
 import {C, condensed, mono} from './theme';
 import {ReelProps} from './types';
 
@@ -14,13 +14,13 @@ export const Cover: React.FC<ReelProps> = (props) => {
       <Background accent={accent} pattern={props.pattern} />
       <div style={{position: 'absolute', top: 330, left: 70, right: 70}}>
         <div style={{display: 'flex', alignItems: 'center', gap: 18}}>
-          <Mark size={70} accent={accent} />
+          <PropLogo size={110} />
           <span style={{...mono(800), fontSize: 30, color: C.white}}>{props.dateLabel}</span>
         </div>
         <div style={{...condensed(900, 62), fontSize: 250, color: C.white, marginTop: 30}}>
           {picks.length} <span style={{color: accent}}>PROPS</span>
         </div>
-        <div style={{...condensed(900, 70), fontSize: 90, color: C.white, marginTop: -6}}>CON DATOS</div>
+        <div style={{...condensed(900, 70), fontSize: 90, color: C.white, marginTop: -6}}>DEL DÍA · CON DATOS</div>
         <div style={{marginTop: 50}}>
           {picks.map((p, i) => (
             <div

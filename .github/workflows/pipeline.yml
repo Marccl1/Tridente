@@ -9,7 +9,7 @@ on:
         description: "Paso inicial"
         type: choice
         default: all
-        options: [all, analyze, script, voice, render, caption, verify, settle]
+        options: [all, diagnose, analyze, script, voice, render, caption, verify, settle]
       run_id:
         description: "ID de la ejecución (vacío = hoy)"
         type: string
@@ -64,7 +64,7 @@ jobs:
       - run: pip install -r requirements.txt
 
       - name: Node + Remotion
-        if: ${{ !contains(fromJSON('["verify","settle","caption"]'), inputs.step) }}
+        if: ${{ !contains(fromJSON('["verify","settle","caption","diagnose"]'), inputs.step) }}
         uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -72,7 +72,7 @@ jobs:
           cache-dependency-path: video/package-lock.json
 
       - name: Instalar dependencias de vídeo
-        if: ${{ !contains(fromJSON('["verify","settle","caption"]'), inputs.step) }}
+        if: ${{ !contains(fromJSON('["verify","settle","caption","diagnose"]'), inputs.step) }}
         working-directory: video
         run: |
           npm ci --no-audit --no-fund

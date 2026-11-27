@@ -1,45 +1,57 @@
 import React from 'react';
 import {C, condensed} from '../theme';
 
-// Marca: tres barras ascendentes rematadas en punta (tridente + gráfico de datos)
-export const Mark: React.FC<{size?: number; accent: string; progress?: number}> = ({
-  size = 64,
-  accent,
-  progress = 1,
-}) => {
-  const bars = [
-    {x: 4, h: 34},
-    {x: 26, h: 52},
-    {x: 48, h: 40},
-  ];
+// Logotipo PROP DEL DÍA: círculo lima con degradado, "PROP" en negro y píldora "DEL DÍA".
+export const LIME_A = '#B8F53D';
+export const LIME_B = '#6EE04A';
+const INK = '#071007';
+
+export const PropLogo: React.FC<{size?: number; ring?: boolean}> = ({size = 64, ring = false}) => {
+  const id = React.useId().replace(/:/g, '');
   return (
-    <svg width={size} height={size} viewBox="0 0 68 64">
-      {bars.map((b, i) => {
-        const p = Math.max(0, Math.min(1, progress * 3 - i));
-        const h = b.h * p;
-        const y = 62 - h;
-        return (
-          <path
-            key={i}
-            d={`M${b.x} ${62} L${b.x} ${y + 8} L${b.x + 8} ${y} L${b.x + 16} ${y + 8} L${b.x + 16} ${62} Z`}
-            fill={i === 1 ? accent : C.white}
-            opacity={p > 0 ? 1 : 0}
-          />
-        );
-      })}
+    <svg width={size} height={size} viewBox="0 0 200 200">
+      <defs>
+        <linearGradient id={`g${id}`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor={LIME_A} />
+          <stop offset="1" stopColor={LIME_B} />
+        </linearGradient>
+      </defs>
+      <circle cx="100" cy="100" r={ring ? 96 : 100} fill={`url(#g${id})`} stroke={ring ? INK : 'none'} strokeWidth={ring ? 4 : 0} />
+      <text
+        x="100"
+        y="112"
+        textAnchor="middle"
+        style={{fontFamily: "'Archivo Variable', sans-serif", fontWeight: 900, fontStretch: '112%'}}
+        fontSize="58"
+        fill={INK}
+        letterSpacing="-1"
+      >
+        PROP
+      </text>
+      <rect x="46" y="122" width="108" height="22" rx="11" fill={INK} />
+      <text
+        x="100"
+        y="139"
+        textAnchor="middle"
+        style={{fontFamily: "'Archivo Variable', sans-serif", fontWeight: 900, fontStretch: '100%'}}
+        fontSize="17"
+        fill={LIME_A}
+        letterSpacing="-0.3"
+      >
+        DEL DÍA
+      </text>
     </svg>
   );
 };
 
-export const Wordmark: React.FC<{accent: string; size?: number; name?: string}> = ({
-  accent,
-  size = 44,
-  name = 'TRIDENTE',
-}) => (
-  <div style={{display: 'flex', alignItems: 'center', gap: size * 0.3}}>
-    <Mark size={size * 1.2} accent={accent} />
-    <div style={{...condensed(900, 75), fontSize: size, color: C.white, letterSpacing: '0.04em'}}>
-      {name}
-    </div>
+// Compatibilidad con el resto de la plantilla
+export const Mark: React.FC<{size?: number; accent?: string; progress?: number}> = ({size = 64}) => (
+  <PropLogo size={size} />
+);
+
+export const Wordmark: React.FC<{accent: string; size?: number; name?: string}> = ({size = 44, name = 'PROP DEL DÍA'}) => (
+  <div style={{display: 'flex', alignItems: 'center', gap: size * 0.35}}>
+    <PropLogo size={size * 1.6} />
+    <div style={{...condensed(900, 80), fontSize: size, color: C.white, letterSpacing: '0.02em'}}>{name}</div>
   </div>
 );

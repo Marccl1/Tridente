@@ -1,6 +1,6 @@
 {
-  "name": "TRIDENTE · Panel",
-  "short_name": "TRIDENTE",
+  "name": "PROP DEL DÍA · Panel",
+  "short_name": "PROP DEL DÍA",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#07090F",

@@ -41,7 +41,7 @@ create table if not exists settings (
   monthly_budget_usd numeric not null default 40,
   keep_videos int not null default 25,                 -- vídeos que se conservan en Storage
   instagram_autopublish boolean not null default false,
-  brand jsonb not null default '{"name":"TRIDENTE","handle":"@tridente.datos"}',
+  brand jsonb not null default '{"name":"PROP DEL DÍA","handle":"@propdeldia"}',
   updated_at timestamptz default now()
 );
 insert into settings (id) values (1) on conflict (id) do nothing;

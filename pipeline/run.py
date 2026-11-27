@@ -21,7 +21,7 @@ from . import log, notify, steps
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--step", default="all",
-                    choices=["all", "analyze", "script", "voice", "render", "caption", "verify", "settle", "cleanup"])
+                    choices=["all", "analyze", "script", "voice", "render", "caption", "verify", "settle", "cleanup", "diagnose"])
     ap.add_argument("--date", default=None)
     ap.add_argument("--run-id", default=None)
     ap.add_argument("--only", action="store_true", help="ejecutar solo ese paso, sin los siguientes")
@@ -30,6 +30,10 @@ def main(argv=None) -> int:
 
     if a.step == "settle":
         steps.step_settle()
+        return 0
+    if a.step == "diagnose":
+        from . import diagnose
+        diagnose.run()
         return 0
     if a.step == "cleanup":
         steps.step_cleanup()

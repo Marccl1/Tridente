@@ -89,8 +89,16 @@ def step_analyze(run: dict) -> dict:
     if len(picks) < min_picks:
         save(run, status="skipped", analysis=analysis, picks=picks, first_kickoff=first_ko,
              stage_detail=f"Solo {len(picks)} selecciones superan los filtros (mínimo {min_picks})")
+        sm = analysis.get("summary", {})
+        if not sm.get("fixtures"):
+            why = "no quedan partidos por jugarse de las competiciones priorizadas"
+        else:
+            rej = sorted((sm.get("rejected") or {}).items(), key=lambda kv: -kv[1])[:3]
+            why = (f"{sm.get('fixtures')} partidos y {sm.get('players_evaluated', 0)} jugadores analizados; "
+                   f"descartes: " + ", ".join(f"{k} ({v})" for k, v in rej)) if rej else "sin candidatos válidos"
         notify.text(f"😴 <b>{run['run_date']}</b>: hoy no hay selecciones con calidad suficiente "
-                    f"({len(picks)} de {min_picks} mínimas). No se genera vídeo.", ("Ver análisis", config.DASHBOARD_URL))
+                    f"({len(picks)} de {min_picks} mínimas). No se genera vídeo.\n<i>{html.escape(why)}</i>",
+                    ("Ver análisis", config.DASHBOARD_URL))
         return run
     log.event("analyze", f"{analysis['summary']['candidates']} candidatos · seleccionadas: " +
               "; ".join(f"{p['player_name']} {p['selection_text']} ({p['prob']:.0%})" for p in picks))
