@@ -28,6 +28,7 @@ on:
       run_id: {type: string, required: false}
       date: {type: string, required: false}
       only: {type: boolean, default: false}
+      auto: {type: boolean, default: false}
 
 concurrency:
   group: tridente-pipeline-${{ inputs.run_id || inputs.date || 'today' }}
@@ -91,6 +92,7 @@ jobs:
           [ -n "${{ inputs.run_id }}" ] && ARGS="$ARGS --run-id ${{ inputs.run_id }}"
           [ -n "${{ inputs.date }}" ] && ARGS="$ARGS --date ${{ inputs.date }}"
           [ "${{ inputs.only }}" = "true" ] && ARGS="$ARGS --only"
+          [ "${{ inputs.auto }}" = "true" ] && ARGS="$ARGS --auto"
           python -m pipeline.run $ARGS
 
       - name: Guardar caché de datos

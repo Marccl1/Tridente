@@ -26,6 +26,7 @@ def main(argv=None) -> int:
     ap.add_argument("--run-id", default=None)
     ap.add_argument("--only", action="store_true", help="ejecutar solo ese paso, sin los siguientes")
     ap.add_argument("--final", action="store_true", help="verify: último intento antes del partido")
+    ap.add_argument("--auto", action="store_true", help="lanzado por el planificador: no repetir si ya hay vídeo")
     a = ap.parse_args(argv)
 
     if a.step == "settle":
@@ -45,6 +46,10 @@ def main(argv=None) -> int:
         if a.step == "verify":
             steps.step_verify_lineups(run or steps.latest_run(day), final=a.final)
             return 0
+        from .providers.api_football import _cache_get, _cache_put
+        if a.auto and _cache_get(f"done:{day}"):
+            print(f"Ya hay vídeo para {day}: no se repite")
+            return 0
         if a.step in ("all", "analyze") and not a.run_id:
             run = steps.create_run(day)
         if run is None:
@@ -56,7 +61,9 @@ def main(argv=None) -> int:
         if a.only:
             steps.STEPS[start](run)
         else:
-            steps.run_chain(run, start)
+            run = steps.run_chain(run, start)
+        if run.get("status") == "ready":
+            _cache_put(f"done:{day}", {"status": run["status"]}, 48)  # evita repetir (y gastar créditos)
         return 0
     except Exception as e:
         tb = traceback.format_exc()
